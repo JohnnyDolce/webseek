@@ -1,4 +1,5 @@
 # Webseek
+[![CI](https://github.com/JohnnyDolce/webseek/actions/workflows/ci.yml/badge.svg)](https://github.com/JohnnyDolce/webseek/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Find Estonian businesses whose websites are broken, outdated or missing.**
 
