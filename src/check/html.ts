@@ -34,13 +34,15 @@ export function analyseHtml(html: string, now = new Date()): HtmlFacts {
   const generator = first(/<meta[^>]+name=["']generator["'][^>]*content=["']([^"']+)["']/i, head)
     ?? first(/<meta[^>]+content=["']([^"']+)["'][^>]*name=["']generator["']/i, head);
 
-  let wordpressVersion = generator?.match(/wordpress\s*([\d.]+)/i)?.[1] ?? null;
+  // A real version looks like 5.2 or 6.4.1 — not a cache-busting hash such as ?ver=1d53ea2d…
+  const VER = String.raw`(\d+\.\d+(?:\.\d+)?)(?![\w.])`;
+  let wordpressVersion = generator?.match(new RegExp(`wordpress\\s*${VER}`, "i"))?.[1] ?? null;
   if (!wordpressVersion) {
     // Only assets whose ?ver= is the WordPress core version (not jQuery or plugin versions)
     const m =
-      head.match(/wp-emoji-release\.min\.js\?ver=([\d.]+)/i) ??
-      head.match(/wp-includes\/css\/dist\/block-library\/style(?:\.min)?\.css\?ver=([\d.]+)/i) ??
-      head.match(/wp-includes\/js\/wp-embed(?:\.min)?\.js\?ver=([\d.]+)/i);
+      head.match(new RegExp(String.raw`wp-emoji-release\.min\.js\?ver=` + VER, "i")) ??
+      head.match(new RegExp(String.raw`wp-includes/css/dist/block-library/style(?:\.min)?\.css\?ver=` + VER, "i")) ??
+      head.match(new RegExp(String.raw`wp-includes/js/wp-embed(?:\.min)?\.js\?ver=` + VER, "i"));
     if (m) wordpressVersion = m[1];
   }
 

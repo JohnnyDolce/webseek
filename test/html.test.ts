@@ -38,6 +38,11 @@ test("reads WordPress version from emoji script", () => {
   assert.equal(f.wordpressVersion, "4.9.8");
 });
 
+test("ignores hashed ?ver= values instead of reading them as a version", () => {
+  const f = analyseHtml(`<head><script src="/wp-includes/js/wp-emoji-release.min.js?ver=1d53ea2d63c70d05d06a745fb3ef2881"></script></head><body>Tere tulemast</body>`, now);
+  assert.equal(f.wordpressVersion, null);
+});
+
 test("takes the latest year from a © range", () => {
   assert.equal(analyseHtml(`<body><p>Copyright © 2012–2019 Firma</p></body>`, now).copyrightYear, 2019);
   assert.equal(analyseHtml(`<body><p>&copy; 2015 Firma. Kõik õigused kaitstud.</p></body>`, now).copyrightYear, 2015);

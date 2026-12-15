@@ -69,8 +69,8 @@ async function main() {
   const { pos, opt } = parseArgs(process.argv.slice(2));
   const cmd = pos[0];
 
+  if (opt.version || opt.v || cmd === "version") return console.log(VERSION);
   if (!cmd || opt.help || cmd === "help") return console.log(HELP);
-  if (opt.version || cmd === "version") return console.log(VERSION);
 
   switch (cmd) {
     case "mcp":

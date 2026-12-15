@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 — 2026-12-15
+
+- Fix: sites that hide their WordPress version behind a hash (`?ver=1d53ea2d…`) were reported as "WordPress 1"
+- Fix: `webseek --version` printed the help text, and the version number was out of date; it now reads the real package version
+
 ## 0.1.0 — 2026-12-15
 
 First release.
