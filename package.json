@@ -1,6 +1,6 @@
 {
   "name": "@johnnydolce/webseek",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find Estonian businesses with broken, outdated or missing websites. MCP server + CLI on top of the e-Business Register (Äriregister) open data.",
   "main": "dist/index.js",
   "scripts": {
