@@ -1,0 +1,64 @@
+{
+  "name": "@johnnydolce/webseek",
+  "version": "0.1.0",
+  "description": "Find Estonian businesses with broken, outdated or missing websites. MCP server + CLI on top of the e-Business Register (Äriregister) open data.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "test": "tsx --test test/*.test.ts",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "estonia",
+    "ariregister",
+    "business-register",
+    "leads",
+    "website-audit",
+    "web-design",
+    "seo",
+    "cli"
+  ],
+  "author": "JohnnyDolce",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "yauzl": "^3.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/yauzl": "^3.4.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "bin": {
+    "webseek": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JohnnyDolce/webseek.git"
+  },
+  "homepage": "https://github.com/JohnnyDolce/webseek#readme",
+  "bugs": {
+    "url": "https://github.com/JohnnyDolce/webseek/issues"
+  },
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  }
+}
